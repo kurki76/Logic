@@ -13,6 +13,7 @@
 4. `tests/` 하위에 Catch2 실행 파일과 ctest 등록, 샘플 테스트 1개.
 5. `.github/workflows/ci.yml`: macOS 전체 빌드+테스트, Linux 헤드리스. 경고=오류, ASan/UBSan 잡 1개.
 6. `scripts/setup.sh`, `scripts/build.sh`를 실제 프로젝트에 맞게 갱신.
+7. CI에 라이선스 점검 잡: SPDX 헤더(`AGPL-3.0-or-later`)가 없는 소스 파일이 있으면 실패.
 
 ## 완료 증거
 - `scripts/build.sh` 전체 출력(빌드 성공, ctest 통과).

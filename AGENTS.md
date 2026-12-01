@@ -11,6 +11,7 @@ macOS용 전문가급 DAW(디지털 오디오 워크스테이션)를 만든다. 
 
 - 작업 코드명: **Cadenza** (임시. 제품명·번들 ID에 Apple 상표를 쓰지 않는다)
 - 기술 스택: `docs/architecture/ADR-0001-tech-stack.md` (C++20 / CMake / JUCE)
+- 라이선스: **AGPL-3.0-or-later** (`LICENSE`). 저장소는 공개이며 모든 산출물이 이 라이선스로 배포된다.
 
 ## 2. 클린룸 규칙 (위반 시 작업 반려)
 
@@ -72,3 +73,5 @@ GUI 원칙: **작업 흐름과 화면 구성 개념(트랙 영역, 믹서, 인�
 - 모든 편집 동작은 `model`의 undo 가능한 명령으로 구현한다. UI가 모델을 직접 변형하지 않는다.
 - 새 기능에는 테스트가 따른다: 로직은 단위 테스트, DSP는 골든 오디오 비교, UI는 스냅샷/상호작용 테스트.
 - 제3자 코드는 `docs/architecture/third-party.md`에 라이선스와 함께 등록한 뒤에만 추가한다.
+  AGPLv3와 양립하는 라이선스만 허용(ADR-0001 라이선스 절). 양립 여부가 불확실하면 추가하지 말고 `ask`.
+- 모든 소스 파일 첫 줄: `// SPDX-License-Identifier: AGPL-3.0-or-later` (CMake·스크립트는 `#` 주석).

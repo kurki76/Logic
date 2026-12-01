@@ -16,6 +16,11 @@ cd Logic && bash scripts/setup.sh && bash scripts/build.sh
 `main` 브랜치가 항상 최신 통합본이며, 마일스톤 완료 지점은 태그 `m0`, `m1`, … 로 고정된다.
 (빌드 가능한 소스는 M0-BUILD 태스크가 끝난 뒤부터 존재한다.)
 
+## 라이선스
+
+GNU AGPL-3.0-or-later (`LICENSE`). 누구나 내려받아 사용·수정·재배포할 수 있으며, 수정본을 배포하거나
+네트워크 서비스로 제공할 때는 같은 라이선스로 소스를 공개해야 한다. JUCE는 AGPLv3 조건으로 사용한다.
+
 ## 문서
 
 | 문서 | 내용 |

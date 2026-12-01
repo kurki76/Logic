@@ -1,0 +1,69 @@
+# M0 Task DAG. coordinator가 team/coordinator.md 3절에 따라 Orca Task로 등록한다.
+# deps는 아래 key를 가리키며, 등록 시 Orca가 돌려준 task id로 치환한다.
+milestone: m0
+objective: "M0 기반 구축: 아키텍처·빌드·테스트 하니스·매트릭스 세분화, 오디오 파일을 놓고 재생·저장할 수 있는 앱 골격"
+max_parallel: 4
+tasks:
+  - key: ARCH
+    title: "M0-ARCH 아키텍처 기준선"
+    role: architect
+    agent: claude
+    spec: 01-arch.md
+    worktree: m0-arch
+    deps: []
+  - key: SPEC
+    title: "M0-SPEC 매트릭스 세분화와 M1 사양"
+    role: product-analyst
+    agent: claude
+    spec: 02-spec.md
+    worktree: m0-spec
+    deps: []
+  - key: BUILD
+    title: "M0-BUILD 빌드 시스템과 CI"
+    role: build-release
+    agent: claude
+    spec: 03-build.md
+    worktree: m0-build
+    deps: [ARCH]
+  - key: DESIGN
+    title: "M0-DESIGN 디자인 시스템"
+    role: ui-shell
+    agent: claude
+    spec: 04-design.md
+    worktree: m0-design
+    deps: [BUILD]
+  - key: QA
+    title: "M0-QA 테스트 하니스"
+    role: qa-parity
+    agent: claude
+    spec: 05-qa.md
+    worktree: m0-qa
+    deps: [BUILD]
+  - key: MODEL
+    title: "M0-MODEL 프로젝트 모델 코어"
+    role: project-model
+    agent: claude
+    spec: 06-model.md
+    worktree: m0-model
+    deps: [BUILD]
+  - key: ENGINE
+    title: "M0-ENGINE 오디오 엔진 코어"
+    role: audio-engine
+    agent: claude
+    spec: 07-engine.md
+    worktree: m0-engine
+    deps: [BUILD, QA, MODEL]
+  - key: SHELL
+    title: "M0-SHELL 메인 윈도우 골격"
+    role: ui-shell
+    agent: claude
+    spec: 08-shell.md
+    worktree: m0-shell
+    deps: [DESIGN, MODEL, ENGINE, SPEC]
+  - key: REVIEW
+    title: "M0-REVIEW 통합 리뷰"
+    role: reviewer
+    agent: codex
+    spec: 09-review.md
+    worktree: m0-review
+    deps: [ARCH, SPEC, BUILD, DESIGN, QA, MODEL, ENGINE, SHELL]

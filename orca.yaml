@@ -1,0 +1,14 @@
+# Orca 프로젝트 기본값. 새 worktree(=팀원 에이전트 작업공간)가 만들어질 때마다 적용된다.
+scripts:
+  setup: |
+    bash scripts/setup.sh
+setupAgentStartupPolicy: start-immediately
+defaultTabs:
+  - title: Agent
+  - title: Git
+    command: git status --short --branch
+  - title: Build
+    command: bash scripts/build.sh --status
+worktree:
+  sharedDirectories:
+    - .cache

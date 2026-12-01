@@ -27,7 +27,7 @@ GNU AGPL-3.0-or-later (`LICENSE`). 누구나 내려받아 사용·수정·재배
 |---|---|
 | `AGENTS.md` | 팀 헌장: 목표, 클린룸 규칙, 소유 영역, 작업 방식 |
 | `docs/team/TEAM.md` | 멀티 에이전트 팀 설계, 작업 흐름, 마일스톤 |
-| `team/coordinator.md` | Orca에서 개발을 시작하는 법, coordinator 절차 |
+| `team/coordinator.md` | Orca에서 개발을 시작하는 법(`scripts/orca-start.sh`), coordinator 절차 |
 | `team/roles/` | 역할별 지침 |
 | `team/runs/m0/` | 첫 마일스톤의 Task DAG와 사양, 진행 현황 |
 | `docs/parity/parity-matrix.md` | 기능 동등성 매트릭스(진척의 기준) |

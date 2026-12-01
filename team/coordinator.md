@@ -5,17 +5,23 @@
 사전 준비(macOS): Orca 설치(`brew install --cask stablyai/orca/orca`), Claude Code CLI 로그인,
 (선택) Codex CLI, Xcode Command Line Tools, `brew install cmake ninja`.
 
-1. `git clone https://github.com/kurki76/Logic.git` 후 Orca에서 이 저장소를 프로젝트로 추가하고 `main` 브랜치 workspace를 연다.
-   (`main`이 아직 없으면 팀 구성이 들어 있는 브랜치를 GitHub에서 `main`으로 만들거나 기본 브랜치로 지정한다.)
-2. 그 workspace에서 Claude 에이전트를 시작하고 다음을 입력한다.
+1. 저장소를 내려받는다.
 
-   ```
-   /orchestration
-   team/coordinator.md를 읽고 coordinator 역할로 M0 Run을 시작해줘.
+   ```bash
+   git clone https://github.com/kurki76/Logic.git
    ```
 
-3. 이후 Orca 사이드바에 worker workspace가 하나씩 생기고, 각 workspace에서 에이전트의 채팅·터미널·diff를 볼 수 있다.
-   coordinator 채팅에는 Task가 끝날 때마다 보고가 올라온다.
+2. Orca 앱을 실행해 둔 상태에서 시작 스크립트를 돌린다. 도구 점검, GitHub `main` 생성(없을 때),
+   Orca 프로젝트 등록, coordinator workspace 생성과 에이전트 시작까지 한 번에 한다.
+
+   ```bash
+   cd Logic && bash scripts/orca-start.sh m0
+   ```
+
+3. Orca 사이드바에 `coordinator-m0` workspace가 생기고, 이어서 worker workspace가 하나씩 생긴다.
+   각 workspace에서 에이전트의 채팅·터미널·diff를 볼 수 있고, coordinator 채팅에 Task별 보고가 올라온다.
+
+스크립트가 실패하면 출력된 안내대로 Orca에서 직접 workspace를 만들고 같은 프롬프트를 입력한다.
 
 ## 2. Coordinator 규칙
 
@@ -38,13 +44,15 @@
    key → task id 대응표를 `team/runs/<m>/STATUS.md`에 기록한다.
 4. 깨어날 때마다 `ORCA orchestration task-list --environment local --ready --brief`로 준비된 Task를 확인하고 시작한다.
    `ORCA orchestration worker-start --environment local --task <task_id> --worktree new-child --name <worktree> --agent <agent>`
+   - `new-child` worktree는 통합 브랜치에서 갈라지므로, 선행 Task를 병합한 뒤에 후속 worker를 시작해야 그 결과를 본다.
    - 여러 개를 동시에 시작할 때는 `parallel-start.md`의 한 셸 명령 형식을 쓴다.
    - `agent: codex`인데 Codex CLI가 없으면 `claude`로 대체하고 STATUS.md에 적는다.
 5. `worker_done`을 받으면:
    - 보고의 브랜치를 확인하고, 해당 Task가 `review: true`면 리뷰 Task가 풀릴 때까지 병합하지 않는다.
-   - 병합은 `tasks.yaml` 순서를 따른다. `main`에 `git merge --no-ff <branch>` 후 `scripts/build.sh`.
+   - 병합은 `tasks.yaml` 순서를 따른다. **coordinator workspace의 브랜치가 통합 브랜치**다(`main`은 다른
+     checkout이 점유할 수 있으므로 직접 checkout하지 않는다). 여기에 `git merge --no-ff <branch>` 후 `scripts/build.sh`.
      빌드가 깨지면 병합을 되돌리지 말고 원인 영역의 worker에게 수정을 요청한다.
-   - 빌드가 통과하면 즉시 `git push origin main`. GitHub의 `main`이 항상 최신 통합본이어야 한다
+   - 빌드가 통과하면 즉시 `git push origin HEAD:main`(fast-forward만. 거부되면 `origin/main`을 먼저 병합). GitHub의 `main`이 항상 최신 통합본이어야 한다
      (사용자가 어디서든 내려받아 쓰는 기준). worker 브랜치가 `origin`에 없으면 병합 전에 푸시를 요청한다.
    - 마일스톤 종료가 승인되면 `git tag m<N> && git push origin m<N>`으로 내려받을 지점을 고정한다.
    - `STATUS.md`의 해당 행을 갱신한다(상태, 브랜치, 증거 요약, 남은 문제).
